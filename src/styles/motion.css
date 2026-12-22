@@ -1,0 +1,25 @@
+/* split line mask (DESIGN.md 7.4) — no opacity:0 in stylesheet */
+.split .line{display:block;overflow:hidden}
+.split .line__in{display:block;will-change:transform}
+
+/* CSS custom property driven hairline reveal scale (defaults to 1 when JS is off) */
+.hero__aside::before{transform:scaleY(var(--rule-sy,1))}
+.app__i::before{transform:scaleX(var(--rule-sx,1))}
+.course li::after{transform:scaleX(var(--rule-sx,1))}
+.tt::before{transform:scaleX(var(--rule-sx,1))}
+.voice::before{transform:scaleX(var(--rule-sx,1))}
+.policy div::before{transform:scaleX(var(--rule-sx,1))}
+
+/* fact/plan cell bottom/right rule animation helper */
+.fact,.plan div{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+  .split .line__in{will-change:auto}
+  .hero__wm canvas{will-change:auto}
+  .hero__aside::before,
+  .app__i::before,
+  .course li::after,
+  .tt::before,
+  .voice::before,
+  .policy div::before{transform:none !important}
+}

@@ -1,0 +1,26 @@
+:root{
+  /* ground */
+  --paper:#FFFFFF;
+  --field:#F7F7FF;
+
+  /* ink */
+  --ink:#1F242E;
+  --deep:#1B1B25;
+
+  /* brand */
+  --violet:#525FE1;
+  --violet-d:#3A48D4;
+  --yellow:#FEC923;
+  --pink:#E51E69;
+  --teal:#2CBBC6;
+
+  /* text at rest, as alpha over the ground */
+  --body:rgba(31,36,46,.74);
+  --mute:rgba(31,36,46,.66);      /* NEW: F ships .56, which fails 4.5:1 at 11px. See 2.4 */
+
+  /* structure */
+  --rule:rgba(31,36,46,.15);
+
+  /* layout */
+  --gutter:clamp(20px,4.4vw,48px);
+}
