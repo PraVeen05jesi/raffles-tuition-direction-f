@@ -216,9 +216,20 @@ form button{grid-column:1/-1;justify-self:start;margin-top:6px;font:inherit;font
 form button:hover{background:#fff}
 form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .privacy{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.95);line-height:1.55;max-width:44ch}
+.privacy a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.65)}
+.privacy a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .legal{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   margin-top:clamp(40px,5vw,64px);padding:24px 0 28px;border-top:1px solid rgba(255,255,255,.28);
   font-size:12px;color:rgba(255,255,255,.95)}
+
+/* ---------- faq (Step 9 placeholder section, hairline design language) ---------- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4.5vw,64px)}
+.faq__i{position:relative;padding:24px 0}
+.faq__i::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:var(--rule);transform-origin:left center}
+.faq__i h3{font-family:Fraunces,Georgia,serif;font-weight:400;
+  font-size:clamp(19px,1.9vw,24px);line-height:1.2;color:var(--ink);letter-spacing:-.015em}
+.faq__i p{font-size:14.5px;color:var(--body);margin-top:10px;max-width:46ch}
 
 /* ---------- responsive (DESIGN.md 9) ---------- */
 @media (max-width:1080px){
@@ -239,6 +250,7 @@ form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .fact:nth-child(n+3){border-bottom:0}
   .fact:nth-child(2n+1){padding-left:0}
   .app{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}
   .courses{grid-template-columns:1fr}
   .course{padding-right:0}
   .course + .course{border-left:0;border-top:1px solid var(--rule);padding:32px 0 0;margin-top:32px}

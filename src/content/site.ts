@@ -1,9 +1,25 @@
 import logoUrl from '../assets/logo.png'
 import teacherRajamohan from '../assets/teacher-rajamohan-marudhan.jpg'
+import teacherRajamohan240 from '../assets/teacher-rajamohan-marudhan-240.jpg'
+import teacherRajamohanWebp240 from '../assets/teacher-rajamohan-marudhan-240.webp'
+import teacherRajamohanWebp360 from '../assets/teacher-rajamohan-marudhan-360.webp'
 import teacherSuganthi from '../assets/teacher-suganthi-angelin-mary.jpg'
+import teacherSuganthi240 from '../assets/teacher-suganthi-angelin-mary-240.jpg'
+import teacherSuganthiWebp240 from '../assets/teacher-suganthi-angelin-mary-240.webp'
+import teacherSuganthiWebp360 from '../assets/teacher-suganthi-angelin-mary-360.webp'
 import teacherPriya from '../assets/teacher-priya-devi.jpg'
+import teacherPriya240 from '../assets/teacher-priya-devi-240.jpg'
+import teacherPriyaWebp240 from '../assets/teacher-priya-devi-240.webp'
+import teacherPriyaWebp360 from '../assets/teacher-priya-devi-360.webp'
 import teacherKarthik from '../assets/teacher-karthik-rajan.jpg'
+import teacherKarthik240 from '../assets/teacher-karthik-rajan-240.jpg'
+import teacherKarthikWebp240 from '../assets/teacher-karthik-rajan-240.webp'
+import teacherKarthikWebp360 from '../assets/teacher-karthik-rajan-360.webp'
 import teacherLakshmi from '../assets/teacher-lakshmi-krishnan.jpg'
+import teacherLakshmi240 from '../assets/teacher-lakshmi-krishnan-240.jpg'
+import teacherLakshmiWebp240 from '../assets/teacher-lakshmi-krishnan-240.webp'
+import teacherLakshmiWebp360 from '../assets/teacher-lakshmi-krishnan-360.webp'
+import { SITE_FACTS } from '../siteFacts'
 
 export interface FactItem {
   numeral: string
@@ -24,7 +40,7 @@ export interface CourseItem {
   price: string
   struck: string
   meta: string
-  items: string[]
+  items: readonly string[]
 }
 
 export interface TimetableRow {
@@ -38,6 +54,9 @@ export interface TeacherItem {
   name: string
   role: string
   image: string
+  image240: string
+  webp240: string
+  webp360: string
 }
 
 export interface VoiceItem {
@@ -60,19 +79,19 @@ export const SHOW_DESIGN_LABEL = true // OPEN-5 / 11.3: set false before public 
 
 export const SITE = {
   brand: {
-    name: 'Raffles Tuition Centre',
-    homeAriaLabel: 'Raffles Tuition Centre, home',
+    name: SITE_FACTS.name,
+    homeAriaLabel: `${SITE_FACTS.name}, home`,
     logo: logoUrl,
   },
   contact: {
-    // OPEN-4: rafflestuition.sg displays +65 9001 2345 but tel: links dial +1 840 841 2569. Confirm real number.
-    phoneDisplay: '+65 9001 2345',
-    phoneHref: 'tel:+6590012345',
-    // OPEN-5: confirm hello@rafflestuition.sg receives parent enquiries.
-    email: 'hello@rafflestuition.sg',
-    addressLine1: '7 Hindoo Road',
-    addressLine2: 'Singapore 209108',
-    hours: 'Saturdays, 10:00 – 17:00',
+    // OPEN-4: see PHONE_DISPLAY_PLACEHOLDER in src/siteFacts.ts
+    phoneDisplay: SITE_FACTS.telephone,
+    phoneHref: SITE_FACTS.telephoneHref,
+    // OPEN-5: see EMAIL_PLACEHOLDER in src/siteFacts.ts
+    email: SITE_FACTS.email,
+    addressLine1: SITE_FACTS.address.streetAddress,
+    addressLine2: `${SITE_FACTS.address.addressLocality} ${SITE_FACTS.address.postalCode}`,
+    hours: SITE_FACTS.openingHours.display,
   },
   nav: [
     { label: 'Courses', href: '#courses' },
@@ -143,33 +162,22 @@ export const SITE = {
       {
         level: 'Primary',
         tag: 'PSLE preparation',
-        name: 'Tamil Tuition Primary (Singapore)',
-        // OPEN-6: confirm whether $200 buys the ten-lesson course or one month, and whether $300 is undiscounted.
-        price: '$200',
-        struck: '$300',
+        name: SITE_FACTS.courses[0].name,
+        // OPEN-6: see FEE_PERIOD_PLACEHOLDER in src/siteFacts.ts
+        price: SITE_FACTS.courses[0].priceDisplay,
+        struck: SITE_FACTS.courses[0].struckDisplay,
         meta: '10 lessons · 90 minutes each · 5 students',
-        items: [
-          'Vocabulary Building & Sentence Construction',
-          'Reading Comprehension & Oral Communication',
-          'Composition Writing (Narrative & Situational)',
-          'Practice with MOE Past-Year Papers',
-        ],
+        items: SITE_FACTS.courses[0].teaches,
       },
       {
         level: 'Secondary',
         tag: 'O-Level & IGCSE',
-        name: 'Tamil Tuition Secondary (Singapore)',
-        // OPEN-6: as above. Period and lesson cover unconfirmed.
-        price: '$300',
-        struck: '$400',
+        name: SITE_FACTS.courses[1].name,
+        // OPEN-6: see FEE_PERIOD_PLACEHOLDER in src/siteFacts.ts
+        price: SITE_FACTS.courses[1].priceDisplay,
+        struck: SITE_FACTS.courses[1].struckDisplay,
         meta: '10 lessons · 90 minutes each · 5 students',
-        items: [
-          'Advanced Grammar & Vocabulary Development',
-          'Comprehension & Critical Reading',
-          'Essay Writing & Situational Tasks',
-          'Oral Communication & Literature Appreciation',
-          'Exam Preparation with Past-Year Papers',
-        ],
+        items: SITE_FACTS.courses[1].teaches,
       },
     ] satisfies CourseItem[],
   },
@@ -195,11 +203,46 @@ export const SITE = {
     heading: 'Who will teach your child.',
     lede: 'Our tutors are experienced, passionate, and dedicated educators who have successfully guided students across different levels. They bring both subject expertise and a nurturing approach to ensure every child learns effectively and enjoys the process.',
     items: [
-      { name: 'Rajamohan Marudhan', role: 'Tamil Teacher', image: teacherRajamohan },
-      { name: 'Suganthi Angelin Mary', role: 'Tamil Teacher', image: teacherSuganthi },
-      { name: 'Priya Devi', role: 'Mathematics Teacher', image: teacherPriya },
-      { name: 'Karthik Rajan', role: 'Science Teacher', image: teacherKarthik },
-      { name: 'Lakshmi Krishnan', role: 'English Teacher', image: teacherLakshmi },
+      {
+        name: 'Rajamohan Marudhan',
+        role: 'Tamil Teacher',
+        image: teacherRajamohan,
+        image240: teacherRajamohan240,
+        webp240: teacherRajamohanWebp240,
+        webp360: teacherRajamohanWebp360,
+      },
+      {
+        name: 'Suganthi Angelin Mary',
+        role: 'Tamil Teacher',
+        image: teacherSuganthi,
+        image240: teacherSuganthi240,
+        webp240: teacherSuganthiWebp240,
+        webp360: teacherSuganthiWebp360,
+      },
+      {
+        name: 'Priya Devi',
+        role: 'Mathematics Teacher',
+        image: teacherPriya,
+        image240: teacherPriya240,
+        webp240: teacherPriyaWebp240,
+        webp360: teacherPriyaWebp360,
+      },
+      {
+        name: 'Karthik Rajan',
+        role: 'Science Teacher',
+        image: teacherKarthik,
+        image240: teacherKarthik240,
+        webp240: teacherKarthikWebp240,
+        webp360: teacherKarthikWebp360,
+      },
+      {
+        name: 'Lakshmi Krishnan',
+        role: 'English Teacher',
+        image: teacherLakshmi,
+        image240: teacherLakshmi240,
+        webp240: teacherLakshmiWebp240,
+        webp360: teacherLakshmiWebp360,
+      },
     ] satisfies TeacherItem[],
   },
   voices: {
@@ -293,8 +336,8 @@ export const SITE = {
       'Junior College (A-Level / IB)',
       'Not sure yet',
     ],
-    privacy:
-      'We use the name and number you give here only to reply about a place in class. We do not pass them to anyone else, and we do not add you to a mailing list.',
+    privacy: SITE_FACTS.privacyNote,
+    privacyPolicyUrl: SITE_FACTS.privacyPolicyUrl,
     legalLeft: 'Raffles Tuition Pte Ltd © 2026. All rights reserved.',
     legalRight: 'Design direction F · English copy',
   },

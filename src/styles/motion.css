@@ -9,6 +9,7 @@
 .tt::before{transform:scaleX(var(--rule-sx,1))}
 .voice::before{transform:scaleX(var(--rule-sx,1))}
 .policy div::before{transform:scaleX(var(--rule-sx,1))}
+.faq__i::before{transform:scaleX(var(--rule-sx,1))}
 
 /* fact/plan cell bottom/right rule animation helper */
 .fact,.plan div{position:relative}
@@ -21,5 +22,6 @@
   .course li::after,
   .tt::before,
   .voice::before,
-  .policy div::before{transform:none !important}
+  .policy div::before,
+  .faq__i::before{transform:none !important}
 }

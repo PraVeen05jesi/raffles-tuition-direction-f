@@ -3,6 +3,9 @@ import { gsap } from '../motion/gsap'
 import { revealSectionHead } from '../motion/sectionHead'
 import { useReveal } from '../motion/useReveal'
 
+const PORTRAIT_SIZES =
+  '(max-width: 600px) 45vw, (max-width: 820px) 30vw, (max-width: 1280px) 18vw, 215px'
+
 export function Teachers() {
   const ref = useReveal<HTMLElement>((root, self) => {
     revealSectionHead(root, self)
@@ -39,7 +42,23 @@ export function Teachers() {
           {SITE.teachers.items.map((teacher) => (
             <figure key={teacher.name}>
               <div className="tch__imgwrap">
-                <img src={teacher.image} alt="" width={360} height={360} loading="lazy" />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={`${teacher.webp240} 240w, ${teacher.webp360} 360w`}
+                    sizes={PORTRAIT_SIZES}
+                  />
+                  <img
+                    src={teacher.image}
+                    srcSet={`${teacher.image240} 240w, ${teacher.image} 360w`}
+                    sizes={PORTRAIT_SIZES}
+                    alt=""
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
               <h3>{teacher.name}</h3>
               <p>{teacher.role}</p>

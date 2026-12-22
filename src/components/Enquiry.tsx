@@ -161,7 +161,12 @@ export function Enquiry() {
                 </p>
               )}
               <button type="submit">{SITE.enquiry.labels.submit}</button>
-              <p className="privacy">{SITE.enquiry.privacy}</p>
+              {/* TODO: Replace PRIVACY_NOTE_PLACEHOLDER and publish /privacy-policy before launch */}
+              <p className="privacy">
+                {SITE.enquiry.privacy}{' '}
+                <a href={SITE.enquiry.privacyPolicyUrl}>Privacy policy</a>{' '}
+                <span>(TODO: confirm wording &amp; page)</span>
+              </p>
             </form>
           </div>
         </div>

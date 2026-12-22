@@ -4,6 +4,7 @@ import { Courses } from './components/Courses'
 import { Culture } from './components/Culture'
 import { Enquiry } from './components/Enquiry'
 import { Facts } from './components/Facts'
+import { Faq } from './components/Faq'
 import { Fees } from './components/Fees'
 import { Hero } from './components/Hero'
 import { SkipLink } from './components/SkipLink'
@@ -28,6 +29,7 @@ export function App() {
         <Teachers />
         <Voices />
         <Fees />
+        <Faq />
       </main>
       <Enquiry />
     </>
