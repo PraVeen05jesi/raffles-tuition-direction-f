@@ -17,7 +17,7 @@ export function Bar() {
           paused: true,
           defaults: { duration: 0.25, ease: 'power2.out' },
         })
-        tl.to(bar, { backgroundColor: '#FFFFFF', borderBottomColor: 'rgba(31,36,46,.22)' }, 0)
+        tl.to(bar, { backgroundColor: '#FFFFFF', borderBottomColor: 'rgba(31,36,46,.15)' }, 0)
         if (logo && window.innerWidth > 600) {
           tl.to(logo, { height: 34 }, 0)
         }

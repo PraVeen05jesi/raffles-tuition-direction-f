@@ -143,7 +143,11 @@ export function mountGlyph(container: HTMLElement): () => void {
 
   const hero = container.closest('.hero') as HTMLElement | null
   let isHidden = document.visibilityState === 'hidden'
+  let isVisible = true
+  let lastProgress = -1
+  let lastSize = 0
   let resizeTimer: number | undefined
+  let postTweenTimer: number | undefined
 
   function getProgress(): number {
     if (!hero) return 0
@@ -157,16 +161,24 @@ export function mountGlyph(container: HTMLElement): () => void {
     mesh.rotation.x = MathUtils.lerp(0.06, -0.04, progress)
   }
 
-  function renderOnce() {
-    if (isHidden) return
-    applyTransform(getProgress())
+  function renderOnce(progress = getProgress(), force = false) {
+    if (isHidden || !isVisible) return
+    if (!force && progress === lastProgress) return
+    lastProgress = progress
+    applyTransform(progress)
     renderer.render(scene, camera)
   }
 
-  function fitBox() {
-    const rect = container.getBoundingClientRect()
-    const size = Math.max(1, Math.round(rect.width || 560))
+  function fitBox(forceRender = false) {
+    // Size from layout clientWidth (ignores M08 CSS scale transform), falling back to clamp(280px, 42vw, 560px)
+    const size = Math.max(
+      1,
+      Math.round(container.clientWidth || Math.min(560, Math.max(280, window.innerWidth * 0.42))),
+    )
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    if (!forceRender && size === lastSize && renderer.getPixelRatio() === dpr) return
+    lastSize = size
+
     renderer.setPixelRatio(dpr)
     renderer.setSize(size, size, false)
     canvas.style.width = `${size}px`
@@ -185,19 +197,34 @@ export function mountGlyph(container: HTMLElement): () => void {
 
     camera.aspect = 1
     camera.updateProjectionMatrix()
-    renderOnce()
+    renderOnce(getProgress(), true)
   }
 
-  const onScroll = () => renderOnce()
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0]
+      if (!entry) return
+      isVisible = entry.isIntersecting
+      if (isVisible && !isHidden) {
+        renderOnce(getProgress())
+      }
+    },
+    { rootMargin: '0px', threshold: 0 },
+  )
+
+  const onScroll = () => {
+    if (!isVisible || isHidden) return
+    renderOnce(getProgress())
+  }
 
   const onResize = () => {
     window.clearTimeout(resizeTimer)
-    resizeTimer = window.setTimeout(fitBox, 150)
+    resizeTimer = window.setTimeout(() => fitBox(false), 150)
   }
 
   const onVisibility = () => {
     isHidden = document.visibilityState === 'hidden'
-    if (!isHidden) renderOnce()
+    if (!isHidden && isVisible) renderOnce(getProgress(), true)
   }
 
   const onContextLost = (e: Event) => {
@@ -214,11 +241,14 @@ export function mountGlyph(container: HTMLElement): () => void {
     })
     mesh = new Mesh(geometry, material)
     scene.add(mesh)
-    fitBox()
+    fitBox(true)
   }
 
   container.appendChild(canvas)
-  fitBox()
+  observer.observe(container)
+  fitBox(true)
+  // Re-check box size after M08 entrance tween (1.2s + 0.2s delay) completes
+  postTweenTimer = window.setTimeout(() => fitBox(false), 1500)
 
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onResize, { passive: true })
@@ -228,6 +258,8 @@ export function mountGlyph(container: HTMLElement): () => void {
 
   return () => {
     window.clearTimeout(resizeTimer)
+    window.clearTimeout(postTweenTimer)
+    observer.disconnect()
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onResize)
     document.removeEventListener('visibilitychange', onVisibility)
